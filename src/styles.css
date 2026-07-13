@@ -1,0 +1,1277 @@
+
+
+:root {
+    --bg-color: #fff9f1; /* Crema de fondo */
+    --navy-blue: #092e34; /* Azul oscuro corporativo */
+    --mint-green: #e1edea;
+    --border-mint: #b9d3cc;
+    --text-dark: #222222;
+}
+
+/* EFECTO DE DESPLAZAMIENTO SUAVE */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    padding: 0 0 40px 0; /* Ajustado el padding superior por la barra fija */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 25px;
+    width: 100%;
+    height:5%;
+}
+
+footer p{
+    color: rgb(189, 185, 185);
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* MARGEN PARA QUE EL MENU FIJO NO TAPE EL CONTENIDO AL HACER CLIC */
+.about-section, 
+.plans-title-banner, 
+.contact-section {
+    scroll-margin-top: 100px; 
+}
+
+
+
+/* --------------------------------------
+    ESTILOS DE LA NAVBAR (MENÚ FIJO)
+-------------------------------------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: var(--bg-color);
+    border-bottom: 3px solid var(--navy-blue);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-container {
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.nav-brand {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy-blue);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--navy-blue);
+    font-weight: bold;
+    font-size: 16px;
+    position: relative; /* Clave para el nuevo efecto de subrayado */
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #4da394;
+}
+
+/* Efecto de subrayado animado moderno para PC */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 50%;
+    background-color: #4da394;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* BOTÓN HAMBURGUESA (OCULTO EN DESKTOP) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    gap: 5px;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--navy-blue);
+    transition: all 0.3s ease-in-out;
+    border-radius: 2px;
+}
+
+/* LOGO HEADER */
+.header-logo {
+    text-align: center;
+    margin: 40px 0;
+}
+.logo {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+}
+
+/* --------------------------------------
+    SECCIÓN: QUIÉNES SOMOS
+-------------------------------------- */
+.about-section {
+    display: flex;
+    background-color: var(--bg-color);
+    border: 3px solid var(--navy-blue);
+    border-radius: 40px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-section:hover{
+    transform: translateY(-10px); /* Flota hacia arriba */
+    box-shadow: 0 15px 30px rgba(9, 46, 52, 0.2); /* Sombra difuminada */
+}
+.about-left {
+    background-color: var(--navy-blue);
+    color: white;
+    padding: 40px;
+    flex: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.about-left h2 {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+.about-right {
+    padding: 40px;
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.about-right p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--navy-blue);
+}
+.highlight-text {
+    font-size: 20px !important;
+    font-weight: bold;
+}
+.about-right strong {
+    font-weight: 900;
+}
+
+/* --------------------------------------
+    SECCIÓN: PLANES TÍTULO
+-------------------------------------- */
+.plans-title-banner {
+    background-color: var(--navy-blue);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    border-radius: 40px;
+    margin-bottom: 40px;
+}
+.plans-title-banner h2 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* --------------------------------------
+    SECCIÓN: TARJETAS DE PLANES
+-------------------------------------- */
+/* --------------------------------------
+    TARJETAS DE PLANES (EFECTO ESTRELLA)
+-------------------------------------- */
+.plan-card {
+    background-color: var(--bg-color);
+    border: 3px solid var(--navy-blue);
+    border-radius: 40px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    
+    /* Usamos un cubic-bezier para darle un pequeñísimo efecto de "rebote" elástico y natural */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Lo que pasa cuando el usuario pasa el mouse por la tarjeta del plan */
+.plan-card:hover {
+    transform: scale(1.04); /* La tarjeta hace un "Zoom in" (se agranda) */
+    box-shadow: 0 25px 45px rgba(9, 46, 52, 0.25); /* Sombra más grande y profunda */
+    border-color: #4da394; /* El borde azul oscuro se ilumina a un tono menta/turquesa */
+    z-index: 10; /* Asegura que la tarjeta activa pase por encima de las demás */
+    position: relative;
+}
+
+/* Agregamos la transición al número original */
+.plan-number {
+    background-color: var(--bg-color);
+    color: var(--navy-blue);
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 900;
+    transition: all 0.4s ease; /* Prepara el círculo para ser animado */
+}
+
+/* Lo que le pasa al número cuando pasamos el mouse por la tarjeta completa */
+.plan-card:hover .plan-number {
+    background-color: #4da394; /* El fondo se pinta de color llamativo */
+    color: white; /* El número se vuelve blanco */
+    transform: rotate(-10deg) scale(1.1); /* El círculo se agranda un poquito y gira de forma atrevida */
+}
+.plan-header {
+    background-color: var(--navy-blue);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.plan-header h3 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+.plan-body {
+    padding: 35px 40px;
+}
+.plan-includes {
+    font-size: 20px;
+    color: var(--navy-blue);
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+.plan-feature {
+    margin-bottom: 25px;
+}
+.plan-feature:last-child {
+    margin-bottom: 0;
+}
+.plan-feature strong {
+    font-size: 20px;
+    color: var(--navy-blue);
+    display: block;
+    margin-bottom: 5px;
+}
+.plan-feature p {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--navy-blue);
+    margin-bottom: 8px;
+}
+.plan-feature ul {
+    list-style: none;
+    padding-left: 15px;
+}
+.plan-feature ul li {
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--navy-blue);
+    margin-bottom: 6px;
+    position: relative;
+}
+.plan-feature ul li::before {
+    content: "•";
+    color: var(--navy-blue);
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+
+/* --------------------------------------
+    SECCIÓN: CONTACTO
+-------------------------------------- */
+.contact-section {
+    background-color: var(--navy-blue);
+    color: white;
+    border-radius: 40px;
+    padding: 50px 30px;
+    text-align: center;
+    margin-top: 50px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-section:hover {
+    transform: translateY(-10px); /* Flota hacia arriba */
+    box-shadow: 0 15px 30px rgba(9, 46, 52, 0.2); /* Sombra difuminada */
+}
+.contact-title {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+.contact-icon {
+    font-size: 45px;
+}
+.contact-item span {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--mint-green);
+    margin-bottom: 5px;
+}
+.contact-item strong {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+/* --------------------------------------
+    BOTÓN FLOTANTE WHATSAPP
+-------------------------------------- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366; /* Color oficial de WhatsApp */
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1); /* Se agranda un poquito al pasar el mouse */
+    background-color: #20b858;
+}
+
+.whatsapp-icon {
+    width: 35px;
+    height: 35px;
+}
+
+/* --------------------------------------
+    ESTILOS DE CONTACTO (TIPOGRAFÍA ORIGINAL)
+-------------------------------------- */
+
+/* El texto pequeño superior ("WHATSAPP", "INSTAGRAM") en verde menta */
+.contact-item span {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--mint-green);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* El texto principal (el número, el usuario y el mail) idéntico a como estaba antes */
+/* --------------------------------------
+    CONTENEDOR DE CONTACTO (EN FILA)
+-------------------------------------- */
+.contact-methods {
+    display: flex;
+    flex-direction: row; /* Los pone uno al lado del otro (al mismo nivel) */
+    justify-content: center; /* Los centra perfectamente en el medio */
+    align-items: center;
+    gap: 40px; /* Separación horizontal entre WhatsApp, Instagram y Mail */
+    flex-wrap: wrap; /* Permite que bajen de línea si la pantalla es más chica */
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    cursor: pointer; /* Hace que toda el área parezca clickeable */
+}
+
+/* Transición suave para los logos */
+.app-logo {
+    width: 45px; 
+    height: 45px;
+    object-fit: contain;
+    margin-right: 15px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+/* --------------------------------------
+    EFECTOS HOVER (COLORES OFICIALES)
+-------------------------------------- */
+
+/* WHATSAPP: Verde al pasar el mouse */
+.contact-item:hover .wa-link {
+    color: #25d366 !important; 
+}
+.contact-item:hover .wa-logo {
+    transform: scale(1.15) rotate(5deg); /* El logo se agranda y gira un poquito */
+}
+
+/* INSTAGRAM: Rosa/Magenta al pasar el mouse */
+.contact-item:hover .ig-link {
+    color: #E1306C !important; 
+}
+.contact-item:hover .ig-logo {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* GMAIL: Rojo al pasar el mouse */
+.contact-item:hover .mail-link {
+    color: #EA4335 !important; 
+}
+.contact-item:hover .mail-logo {
+    transform: scale(1.15) rotate(-5deg); /* Gira para el otro lado para darle dinamismo */
+}
+
+/* ====================================================
+    REGLA INFALIBLE PARA LOS TEXTOS DE LOS ENLACES
+   ==================================================== */
+.contact-methods a {
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: white !important; /* Fuerza el color blanco y mata el azul */
+    text-decoration: none !important; /* Elimina la línea de subrayado */
+    letter-spacing: 1px;
+    font-family: 'Arial', sans-serif;
+    transition: color 0.3s ease;
+}
+
+/* Efectos de colores oficiales al pasar el mouse (Hover) */
+.contact-item:hover a[href*="wa.me"] {
+    color: #25d366 !important; /* Verde WhatsApp */
+}
+
+.contact-item:hover a[href*="instagram"] {
+    color: #E1306C !important; /* Rosa Instagram */
+}
+
+.contact-item:hover a[href*="mailto"] {
+    color: #EA4335 !important; /* Rojo Gmail */
+}
+
+/* =======================================================
+    HERO SECTION (Primera Impresión)
+   ======================================================= */
+.hero-section {
+    text-align: center;
+    padding: 20px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+.logo {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin-bottom: 10px;
+}
+.hero-title {
+    font-size: 45px;
+    font-weight: 900;
+    color: var(--navy-blue);
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+.hero-title span {
+    color: #4da394; /* Resaltamos Mercado Libre con un color vivo */
+}
+.hero-subtitle {
+    font-size: 20px;
+    color: #444;
+    max-width: 700px;
+    line-height: 1.5;
+}
+.cta-button {
+    background-color: var(--navy-blue);
+    color: white;
+    padding: 18px 45px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(9, 46, 52, 0.15);
+    margin-top: 10px;
+}
+.cta-button:hover {
+    transform: translateY(-5px);
+    background-color: #4da394;
+    box-shadow: 0 15px 25px rgba(77, 163, 148, 0.3);
+}
+
+/* =======================================================
+REVIEWS Y CASOS DE ÉXITO
+   ======================================================= */
+.reviews-section {
+    width: 100%;
+    margin-bottom: 70px;
+    text-align: center;
+}
+.reviews-title {
+    font-size: 28px;
+    color: var(--navy-blue);
+    padding-top: 15px;
+    margin-bottom: 40px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+.review-card {
+    background: white;
+    border: 3px solid var(--border-mint);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease;
+}
+.review-card:hover {
+    transform: translateY(-5px);
+}
+.stars {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+.review-text {
+    font-size: 17px;
+    color: var(--text-dark);
+    font-style: italic;
+    line-height: 1.5;
+}
+.review-author {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--navy-blue);
+    margin-top: auto;
+}
+
+/* Formato falso chat de WhatsApp */
+.whatsapp-style {
+    background-color: #efeae2; /* Fondo característico de los chats */
+    border: none;
+    padding: 20px;
+}
+.wa-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 5px;
+}
+.wa-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+}
+.wa-status {
+    font-size: 13px;
+    color: #667781;
+}
+/* Burbuja de mensaje (Estilo "Recibido" del cliente) */
+/* Burbuja de mensaje (Estilo con piquito abajo) */
+.wa-bubble {
+    background-color: #ffffff;
+    padding: 12px 15px;
+    border-radius: 12px 12px 12px 0px; /* Ahora la esquina recta es la inferior izquierda */
+    position: relative;
+    font-size: 16px;
+    color: #111;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    margin-left: 10px; 
+}
+
+/* =======================================================
+    EL PIQUITO CURVO DE WHATSAPP (CSS TRICK)
+   ======================================================= */
+
+/* 1. La base: Un cuadradito blanco pegado abajo a la izquierda */
+.wa-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -8px; /* Lo asomamos 8 píxeles a la izquierda */
+    width: 8px;
+    height: 13px;
+    background-color: #ffffff;
+}
+
+/* 2. El recorte invisible: Una caja curva del color del fondo que "muerde" la base */
+.wa-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -12px; /* Abarca un poco más para tapar bien */
+    width: 12px;
+    height: 15px;
+    background-color: #efeae2; /* El mismo color de fondo de la sección whatsapp-style */
+    border-bottom-right-radius: 10px; /* Esta es la curva que le da la forma */
+}
+
+.wa-time {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: #667781;
+    margin-top: 5px;
+    font-style: normal;
+}
+
+/* =======================================================
+RECREACIÓN DE INTERFAZ MERCADO LIBRE
+   ======================================================= */
+.ml-reputation-ui {
+    background-color: white; /* Caja blanca para contrastar con el fondo azul oscuro de B.STREET */
+    border-radius: 16px;
+    padding: 20px 15px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.ml-rep-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #00a650; /* Verde oficial de Mercado Libre */
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.ml-subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-top: 2px;
+    margin-bottom: 12px;
+}
+
+/* El termómetro de colores */
+.ml-bars {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end; /* Alinea las barras hacia abajo */
+    height: 12px;
+    margin-bottom: 15px;
+}
+
+.ml-bar {
+    flex: 1; /* Todas las barras ocupan el mismo ancho */
+    height: 8px;
+    border-radius: 1px;
+}
+
+.ml-bar.active {
+    height: 12px; /* La barra verde activa es un poquito más alta, como en la vida real */
+}
+
+/* Íconos y estadísticas inferiores */
+.ml-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: center;
+}
+
+.ml-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #888;
+    flex: 1;
+}
+
+.ml-icon-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+/* El check verde de verificado */
+.ml-check {
+    position: absolute;
+    bottom: -3px;
+    right: -5px;
+    background-color: #00a650;
+    color: white;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* =======================================================
+MÉTRICAS Y RESULTADOS REALES
+======================================================= */
+.metrics-section {
+    width: 100%;
+    margin-bottom: 70px;
+    text-align: center;
+}
+.metrics-title {
+    font-size: 30px;
+    margin-top: 15px;
+    color: var(--navy-blue);
+    padding-top: 50px;
+    padding-bottom: 15px;
+    margin-bottom: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.metrics-subtitle {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+.metric-card {
+    background-color: var(--navy-blue);
+    color: white;
+    border-radius: 24px;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(9, 46, 52, 0.15);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.metric-card:hover {
+    transform: translateY(-5px);
+    background-color: #0c3d45; /* Se ilumina levemente al pasar el mouse */
+}
+.metric-icon {
+    font-size: 45px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.metric-number {
+    font-size: 50px;
+    font-weight: 900;
+    color: var(--mint-green);
+    line-height: 1;
+    padding-bottom: 26px;
+}
+.metric-label {
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.metric-desc {
+    font-size: 15px;
+    color: #d1e2df; /* Un tono gris/menta suave para que no compita con el título */
+    line-height: 1.5;
+}
+
+/* Colores exactos del termómetro de Mercado Libre */
+.ml-bar.level-1 { background-color: #ffe6e6; }
+.ml-bar.level-2 { background-color: #fff0e6; }
+.ml-bar.level-3 { background-color: #fff9db; }
+.ml-bar.level-4 { background-color: #f0f9e6; }
+.ml-bar.level-5 { background-color: #00a650; }
+
+/* Tipografía de la cantidad de ventas */
+.ml-stat-number {
+    font-size: 18px;
+    color: #333;
+    font-weight: 900;
+}
+
+
+/* =======================================================
+    MAPA INTERACTIVO
+   ======================================================= */
+.map-section {
+    width: 100%;
+    margin-bottom: 70px;
+    text-align: center;
+    padding: 0 20px;
+}
+.map-title {
+    font-size: 28px;
+    color: var(--navy-blue);
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+.map-subtitle {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+}
+
+/* Contenedor del Mapa */
+.map-container {
+    position: relative;
+    max-width: 500px; /* Tamaño ideal para que no quede ni muy grande ni muy chico */
+    margin: 0 auto 40px auto;
+}
+
+/* =======================================================
+    MAPA SVG INTERACTIVO (Siluetas)
+   ======================================================= */
+.latam-svg-map {
+    width: 100%;
+    max-width: 500px; /* Tamaño del mapa */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+/* El diseño de los países por defecto */
+.country-path {
+    fill: var(--navy-blue); /* Color base de todos los países */
+    stroke: #ffffff; /* Borde blanco para separar las fronteras */
+    stroke-width: 2;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* LA MAGIA: Iluminar toda la silueta al pasar el mouse */
+.country-path:hover {
+    fill: #4da394; /* Verde Mercado Libre */
+    transform: translateY(-2px); /* Un levísimo efecto de elevación 3D */
+    filter: drop-shadow(0 5px 10px rgba(0, 166, 80, 0.4));
+}
+
+/* =======================================================
+    DISEÑO DEL CARTEL FLOTANTE (TOOLTIP DEL MAPA)
+   ======================================================= */
+#dynamic-tooltip {
+    position: fixed; 
+    z-index: 1000;
+    pointer-events: none; /* Fundamental para no trabar el mouse */
+    opacity: 0; 
+    
+    /* Centrado y altura sobre el cursor */
+    transform: translate(-50%, calc(-100% - 15px));
+    transition: opacity 0.2s ease; 
+
+    /* ----- DISEÑO VISUAL ----- */
+    background-color: var(--navy-blue); /* Fondo azul oscuro corporativo */
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    min-width: 150px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Sombra elegante */
+    text-align: left;
+    font-family: 'Arial', sans-serif;
+}
+
+/* El "piquito" del cartel apuntando hacia abajo */
+#dynamic-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%; /* Lo ubica justo debajo de la caja */
+    left: 50%; /* Lo centra */
+    margin-left: -8px;
+    border-width: 8px;
+    border-style: solid;
+    /* Dibuja un triángulo del mismo color que el fondo */
+    border-color: var(--navy-blue) transparent transparent transparent; 
+}
+
+/* --- ESTILOS DE LOS TEXTOS INTERNOS --- */
+.tooltip-header {
+    font-weight: 900;
+    font-size: 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Línea separadora sutil */
+    padding-bottom: 6px;
+}
+
+.tooltip-body .stat {
+    display: flex;
+    justify-content: space-between; /* Separa la palabra del porcentaje */
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.tooltip-body .stat span {
+    color: #d1e2df; /* Gris/menta clarito para la palabra "Uso:" */
+}
+
+.tooltip-body .stat strong {
+    color: white; /* Blanco puro para los números */
+}
+
+.tooltip-body .stat .success {
+    color: var(--mint-green); /* El número de "Éxito" resaltado en verde menta */
+}
+
+/* Lista inferior de países */
+.countries-badges {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto 70px auto; /* Le da el aire perfecto respecto al mapa y al footer */
+    padding: 0 20px; /* Margen de seguridad lateral para celulares */
+}
+.countries-badges span {
+    background-color: white;
+    border: 2px solid var(--border-mint);
+    color: var(--navy-blue);
+    padding: 25px 40px; /* Mucho más aire interno para que el texto largo respire */
+    border-radius: 20px;
+    font-size: 18px; /* Tamaño de lectura ideal */
+    font-weight: 500;
+    line-height: 1.6; /* Separa los renglones para que no quede amontonado */
+    text-align: center; /* Fundamental para centrar el texto multilínea */
+    transition: all 0.3s ease;
+    cursor: default; /* Como ya no es un botón, dejamos el cursor normal */
+}
+/* Le damos el verde característico a la pregunta final */
+.countries-badges span strong {
+    color: #4da394;
+    font-weight: 900;
+}
+.countries-badges span:hover {
+    background-color: var(--mint-green);
+    transform: translateY(-4px); /* Mantenemos tu efecto de salto, un poco más pronunciado */
+}
+
+/* --------------------------------------
+DISEÑO RESPONSIVO (MÓVILES)
+-------------------------------------- */
+@media (max-width: 768px) {
+    /* ADAPTACIÓN DEL MENÚ PARA CELULARES */
+    /* 1. Forzamos un colchón de aire en los laterales de toda la página */
+    body {
+        padding: 0 16px 40px 16px !important; /* 16px de separación estricta con los bordes de la pantalla */
+    }
+
+    .container {
+        padding: 10px 0; /* Quitamos paddings excesivos que puedan romper el ancho */
+        width: 100%;
+    }
+    
+    .menu-toggle {
+        display: flex; /* Muestra el botón hamburguesa */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-color);
+        border-bottom: 3px solid var(--navy-blue);
+        flex-direction: column;
+        align-items: center;
+        gap: 8px; /* Espacio entre los botones */
+        padding: 0; 
+        max-height: 0; /* Escondido por defecto */
+        overflow: hidden;
+        /* Le damos transición también al padding para que abra suave */
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    }
+
+    .nav-links.active {
+        max-height: 350px; 
+        padding: 20px 0; /* Agrega aire arriba y abajo al abrirse */
+    }
+
+    .nav-links li {
+        width: 90%; /* Para que los botones no toquen los bordes de la pantalla */
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 15px 20px;
+        border: none; /* Chau línea gris aburrida */
+        border-radius: 15px; /* Bordes redondeados integrados al diseño general */
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    /* Ocultamos el subrayado de PC porque en celu molesta */
+    .nav-links a::after {
+        display: none; 
+    }
+
+    /* EL NUEVO EFECTO INTERACTIVO AL TOCAR EN MÓVIL */
+    .nav-links a:hover,
+    .nav-links a:active {
+        background-color: var(--navy-blue);
+        color: white;
+        transform: scale(1.02); /* Se agranda apenitas para confirmar el toque */
+    }
+
+    /* Animación del botón hamburguesa transformándose en una X */
+    .menu-toggle.is-active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* RESTO DEL DISEÑO RESPONSIVO */
+/* 6. Ajustamos también el bloque de Quiénes Somos para mantener la simetría */
+    .about-section {
+        flex-direction: column;
+        border-radius: 30px;
+    }
+    
+    .about-left {
+        padding: 35px 24px;
+        text-align: center;
+    }
+    
+    .about-left h2 {
+        font-size: 30px;
+    }
+    
+    .about-right {
+        padding: 35px 24px;
+    }
+
+    /* 2. Le damos aire interno a la tarjeta del plan para que no se pegue al borde */
+    .plan-card {
+        border-radius: 30px; /* Redondeado un poquito más sutil para pantallas chicas */
+        margin-bottom: 25px;
+    }
+/* 3. ARREGLO CLAVE: Separación interna del encabezado azul del plan */
+    .plan-header {
+        padding: 20px 24px; /* Aumentamos el espacio horizontal interno de 15px a 24px */
+        gap: 15px;
+        align-items: center;
+    }
+.plan-number {
+        width: 55px;
+        height: 55px;
+        font-size: 26px;
+        flex-shrink: 0; /* Evita que el círculo se deforme si el texto es largo */
+    }
+    /* 4. Achicamos un pelín el título para que quepa cómodo en el ancho del celu */
+    .plan-header h3 {
+        font-size: 22px; /* Bajamos de 24px a 22px para dar margen */
+        line-height: 1.2;
+        letter-spacing: 0.5px;
+    }
+/* 5. Le damos más aire al cuerpo blanco interno del plan */
+    .plan-body {
+        padding: 30px 24px; /* Sincronizado con los 24px del header para mantener la línea visual */
+    }
+    .contact-item strong {
+        font-size: 18px;
+    }
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366; 
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    text-decoration: none;   /* Evita que aparezca una línea debajo del ícono */
+}
+/* La clase del ícono la dejamos sencilla, ya que el tamaño lo fijamos en el JS */
+.whatsapp-icon {
+    width: 35px;
+    height: 35px;
+}
+
+.clients-track img {
+        height: 40px; /* Logos más pequeños en móviles */
+    }
+.clients-track {
+        gap: 30px;
+        padding-right: 30px;
+    }
+
+    /* Estilos para los enlaces de contacto (reemplaza al antiguo .contact-item strong) */
+.contact-link {
+    display: block;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: white;
+    text-decoration: none; /* Le quita la línea de subrayado típica de los links */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima de los datos de contacto */
+.contact-link:hover {
+    color: var(--mint-green); /* Se pintan de verde agua suave */
+}
+
+/* Alineación perfecta para los contactos en celular */
+    .contact-methods {
+        flex-direction: column; /* Los vuelve a apilar uno debajo del otro */
+        gap: 30px;
+        width: fit-content; /* Ajusta la caja al tamaño del contenido */
+        margin: 0 auto; /* Centra la caja entera en la pantalla */
+        align-items: flex-start; /* Alinea los logos todos en la misma línea vertical perfecta */
+    }
+
+.hero-title { font-size: 38px; }
+    .hero-subtitle { font-size: 18px; }
+    .reviews-grid { grid-template-columns: 1fr; } /* Pone las reviews una abajo de la otra en celular */
+
+.metrics-grid { grid-template-columns: 1fr; }
+    .metric-number { font-size: 42px; }
+
+    /* =======================================================
+        AJUSTES PARA LA INTERFAZ DE MERCADO LIBRE EN MÓVILES
+       ======================================================= */
+    
+    /* Le quitamos un poco de "relleno" a la tarjeta azul para ganar ancho útil */
+    .metric-card {
+        padding: 30px 15px; 
+    }
+
+    /* Le damos más aire a la tarjeta blanca para que las 3 columnas respiren */
+    .ml-reputation-ui {
+        padding: 15px 10px; 
+    }
+
+    .ml-rep-header {
+        font-size: 14px; /* Achicamos apenitas el título principal */
+    }
+
+    .ml-subtitle {
+        font-size: 12px;
+    }
+
+    .ml-stats {
+        gap: 5px; /* Separación pequeña pero necesaria entre columnas */
+    }
+
+    .ml-stat-item {
+        font-size: 10px; /* Letra justa para que no se rompan las palabras */
+        padding: 0 2px;
+    }
+
+    .ml-stat-item strong {
+        font-size: 15px !important; /* El "+5 mil" adaptado al celu */
+    }
+
+    /* Reducimos sutilmente los íconos de la cajita */
+    .ml-icon-wrapper svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .ml-check {
+        width: 12px;
+        height: 12px;
+        font-size: 8px;
+        bottom: -2px;
+        right: -4px;
+    }
+
+.ml-stat-number {
+        font-size: 15px; /* El "+5 mil" adaptado al celu */
+    }
+
+/* Ajustes del mapa para celulares */
+    .latam-svg-map {
+        max-width: 100%; /* Evita que el mapa desborde la pantalla */
+    }
+    
+    .countries-badges span {
+        font-size: 12px; /* Achicamos los botones de la lista de países */
+        padding: 6px 12px;
+    }
+
+    #dynamic-tooltip {
+        /* Le damos un poco más de aire hacia arriba para que el dedo del usuario no tape el cartel al tocar */
+        transform: translate(-50%, calc(-100% - 25px)); 
+    }
+
+}
+
+
